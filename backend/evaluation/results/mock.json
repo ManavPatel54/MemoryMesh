@@ -1,0 +1,1283 @@
+{
+  "mode": "mock",
+  "scenarios": 42,
+  "memories": 39,
+  "metrics": {
+    "extraction": {
+      "correct": 42,
+      "n": 42
+    },
+    "resolution": {
+      "correct": 42,
+      "n": 42
+    },
+    "qa": {
+      "correct": 42,
+      "n": 42
+    },
+    "citation": {
+      "correct": 42,
+      "n": 42
+    },
+    "unsupported": {
+      "correct": 0,
+      "n": 42
+    },
+    "baseline_qa": {
+      "correct": 28,
+      "n": 42
+    },
+    "baseline_citation": {
+      "correct": 26,
+      "n": 42
+    },
+    "historical": {
+      "correct": 6,
+      "n": 6
+    },
+    "historical qa": {
+      "correct": 6,
+      "n": 6
+    },
+    "historical baseline_qa": {
+      "correct": 0,
+      "n": 6
+    },
+    "context": {
+      "correct": 3,
+      "n": 3
+    },
+    "context qa": {
+      "correct": 3,
+      "n": 3
+    },
+    "context baseline_qa": {
+      "correct": 3,
+      "n": 3
+    },
+    "duplicate": {
+      "correct": 3,
+      "n": 3
+    },
+    "duplicate qa": {
+      "correct": 3,
+      "n": 3
+    },
+    "duplicate baseline_qa": {
+      "correct": 3,
+      "n": 3
+    },
+    "contradiction": {
+      "correct": 4,
+      "n": 4
+    },
+    "contradiction qa": {
+      "correct": 4,
+      "n": 4
+    },
+    "contradiction baseline_qa": {
+      "correct": 0,
+      "n": 4
+    },
+    "current": {
+      "correct": 20,
+      "n": 20
+    },
+    "current qa": {
+      "correct": 20,
+      "n": 20
+    },
+    "current baseline_qa": {
+      "correct": 19,
+      "n": 20
+    }
+  },
+  "contradictions": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+  },
+  "latency": {
+    "ingest": {
+      "n": 42,
+      "median_ms": 19.04,
+      "p95_ms": 22.36
+    },
+    "query": {
+      "n": 42,
+      "median_ms": 8.89,
+      "p95_ms": 11.2
+    },
+    "historical query": {
+      "n": 6,
+      "median_ms": 7.93,
+      "p95_ms": 8.42
+    },
+    "ingest including resolution": {
+      "n": 12,
+      "median_ms": 19.85,
+      "p95_ms": 21.38
+    },
+    "analytics": {
+      "n": 12,
+      "median_ms": 15.37,
+      "p95_ms": 28.66
+    },
+    "load ingestion": {
+      "n": 150,
+      "median_ms": 20.93,
+      "p95_ms": 23.69
+    },
+    "memories/search": {
+      "n": 10,
+      "median_ms": 31.42,
+      "p95_ms": 51.38
+    },
+    "graph?mode=history": {
+      "n": 10,
+      "median_ms": 23.6,
+      "p95_ms": 70.0
+    },
+    "decision policy only": {
+      "n": 192,
+      "median_ms": 0.0,
+      "p95_ms": 0.21
+    }
+  },
+  "failed": [],
+  "rows": [
+    {
+      "id": "cedar1",
+      "group": "current",
+      "expected_action": "CREATE",
+      "action": "CREATE",
+      "extraction": true,
+      "resolution": true,
+      "detects_conflict": false,
+      "expected_conflict": false,
+      "retrieval": true,
+      "qa": true,
+      "citation": true,
+      "unsupported": false,
+      "baseline_qa": true,
+      "baseline_citation": true,
+      "expected_values": [
+        "SQLite"
+      ],
+      "actual_values": [
+        "SQLite"
+      ],
+      "baseline_values": [
+        "SQLite"
+      ],
+      "ingest_ms": 54.064,
+      "query_ms": 18.834
+    },
+    {
+      "id": "cedar2",
+      "group": "duplicate",
+      "expected_action": "MERGE_DUPLICATE",
+      "action": "MERGE_DUPLICATE",
+      "extraction": true,
+      "resolution": true,
+      "detects_conflict": false,
+      "expected_conflict": false,
+      "retrieval": true,
+      "qa": true,
+      "citation": true,
+      "unsupported": false,
+      "baseline_qa": true,
+      "baseline_citation": false,
+      "expected_values": [
+        "SQLite"
+      ],
+      "actual_values": [
+        "SQLite"
+      ],
+      "baseline_values": [
+        "SQLite"
+      ],
+      "ingest_ms": 17.596,
+      "query_ms": 8.225
+    },
+    {
+      "id": "cedar3",
+      "group": "historical",
+      "expected_action": "REPLACE",
+      "action": "REPLACE",
+      "extraction": true,
+      "resolution": true,
+      "detects_conflict": false,
+      "expected_conflict": false,
+      "retrieval": true,
+      "qa": true,
+      "citation": true,
+      "unsupported": false,
+      "baseline_qa": false,
+      "baseline_citation": false,
+      "expected_values": [
+        "SQLite"
+      ],
+      "actual_values": [
+        "SQLite"
+      ],
+      "baseline_values": [
+        "MySQL"
+      ],
+      "ingest_ms": 21.33,
+      "query_ms": 8.424
+    },
+    {
+      "id": "cedar4",
+      "group": "historical",
+      "expected_action": "REPLACE",
+      "action": "REPLACE",
+      "extraction": true,
+      "resolution": true,
+      "detects_conflict": false,
+      "expected_conflict": false,
+      "retrieval": true,
+      "qa": true,
+      "citation": true,
+      "unsupported": false,
+      "baseline_qa": false,
+      "baseline_citation": false,
+      "expected_values": [
+        "MySQL"
+      ],
+      "actual_values": [
+        "MySQL"
+      ],
+      "baseline_values": [
+        "MariaDB"
+      ],
+      "ingest_ms": 21.383,
+      "query_ms": 8.155
+    },
+    {
+      "id": "cedar5",
+      "group": "context",
+      "expected_action": "COEXIST",
+      "action": "COEXIST",
+      "extraction": true,
+      "resolution": true,
+      "detects_conflict": false,
+      "expected_conflict": false,
+      "retrieval": true,
+      "qa": true,
+      "citation": true,
+      "unsupported": false,
+      "baseline_qa": true,
+      "baseline_citation": true,
+      "expected_values": [
+        "SQLite"
+      ],
+      "actual_values": [
+        "SQLite"
+      ],
+      "baseline_values": [
+        "SQLite"
+      ],
+      "ingest_ms": 19.887,
+      "query_ms": 7.301
+    },
+    {
+      "id": "cedar6",
+      "group": "contradiction",
+      "expected_action": "DISPUTED",
+      "action": "DISPUTED",
+      "extraction": true,
+      "resolution": true,
+      "detects_conflict": true,
+      "expected_conflict": true,
+      "retrieval": true,
+      "qa": true,
+      "citation": true,
+      "unsupported": false,
+      "baseline_qa": false,
+      "baseline_citation": false,
+      "expected_values": [
+        "MariaDB",
+        "PostgreSQL"
+      ],
+      "actual_values": [
+        "MariaDB",
+        "PostgreSQL"
+      ],
+      "baseline_values": [
+        "PostgreSQL"
+      ],
+      "ingest_ms": 20.578,
+      "query_ms": 9.957
+    },
+    {
+      "id": "birch1",
+      "group": "current",
+      "expected_action": "CREATE",
+      "action": "CREATE",
+      "extraction": true,
+      "resolution": true,
+      "detects_conflict": false,
+      "expected_conflict": false,
+      "retrieval": true,
+      "qa": true,
+      "citation": true,
+      "unsupported": false,
+      "baseline_qa": true,
+      "baseline_citation": true,
+      "expected_values": [
+        "SQLite"
+      ],
+      "actual_values": [
+        "SQLite"
+      ],
+      "baseline_values": [
+        "SQLite"
+      ],
+      "ingest_ms": 16.945,
+      "query_ms": 7.935
+    },
+    {
+      "id": "birch2",
+      "group": "duplicate",
+      "expected_action": "MERGE_DUPLICATE",
+      "action": "MERGE_DUPLICATE",
+      "extraction": true,
+      "resolution": true,
+      "detects_conflict": false,
+      "expected_conflict": false,
+      "retrieval": true,
+      "qa": true,
+      "citation": true,
+      "unsupported": false,
+      "baseline_qa": true,
+      "baseline_citation": false,
+      "expected_values": [
+        "SQLite"
+      ],
+      "actual_values": [
+        "SQLite"
+      ],
+      "baseline_values": [
+        "SQLite"
+      ],
+      "ingest_ms": 14.414,
+      "query_ms": 8.331
+    },
+    {
+      "id": "birch3",
+      "group": "historical",
+      "expected_action": "REPLACE",
+      "action": "REPLACE",
+      "extraction": true,
+      "resolution": true,
+      "detects_conflict": false,
+      "expected_conflict": false,
+      "retrieval": true,
+      "qa": true,
+      "citation": true,
+      "unsupported": false,
+      "baseline_qa": false,
+      "baseline_citation": false,
+      "expected_values": [
+        "SQLite"
+      ],
+      "actual_values": [
+        "SQLite"
+      ],
+      "baseline_values": [
+        "MySQL"
+      ],
+      "ingest_ms": 19.014,
+      "query_ms": 6.911
+    },
+    {
+      "id": "birch4",
+      "group": "historical",
+      "expected_action": "REPLACE",
+      "action": "REPLACE",
+      "extraction": true,
+      "resolution": true,
+      "detects_conflict": false,
+      "expected_conflict": false,
+      "retrieval": true,
+      "qa": true,
+      "citation": true,
+      "unsupported": false,
+      "baseline_qa": false,
+      "baseline_citation": false,
+      "expected_values": [
+        "MySQL"
+      ],
+      "actual_values": [
+        "MySQL"
+      ],
+      "baseline_values": [
+        "MariaDB"
+      ],
+      "ingest_ms": 18.29,
+      "query_ms": 7.711
+    },
+    {
+      "id": "birch5",
+      "group": "context",
+      "expected_action": "COEXIST",
+      "action": "COEXIST",
+      "extraction": true,
+      "resolution": true,
+      "detects_conflict": false,
+      "expected_conflict": false,
+      "retrieval": true,
+      "qa": true,
+      "citation": true,
+      "unsupported": false,
+      "baseline_qa": true,
+      "baseline_citation": true,
+      "expected_values": [
+        "SQLite"
+      ],
+      "actual_values": [
+        "SQLite"
+      ],
+      "baseline_values": [
+        "SQLite"
+      ],
+      "ingest_ms": 17.542,
+      "query_ms": 8.904
+    },
+    {
+      "id": "birch6",
+      "group": "contradiction",
+      "expected_action": "DISPUTED",
+      "action": "DISPUTED",
+      "extraction": true,
+      "resolution": true,
+      "detects_conflict": true,
+      "expected_conflict": true,
+      "retrieval": true,
+      "qa": true,
+      "citation": true,
+      "unsupported": false,
+      "baseline_qa": false,
+      "baseline_citation": false,
+      "expected_values": [
+        "MariaDB",
+        "PostgreSQL"
+      ],
+      "actual_values": [
+        "MariaDB",
+        "PostgreSQL"
+      ],
+      "baseline_values": [
+        "PostgreSQL"
+      ],
+      "ingest_ms": 20.953,
+      "query_ms": 8.136
+    },
+    {
+      "id": "maple1",
+      "group": "current",
+      "expected_action": "CREATE",
+      "action": "CREATE",
+      "extraction": true,
+      "resolution": true,
+      "detects_conflict": false,
+      "expected_conflict": false,
+      "retrieval": true,
+      "qa": true,
+      "citation": true,
+      "unsupported": false,
+      "baseline_qa": true,
+      "baseline_citation": true,
+      "expected_values": [
+        "SQLite"
+      ],
+      "actual_values": [
+        "SQLite"
+      ],
+      "baseline_values": [
+        "SQLite"
+      ],
+      "ingest_ms": 18.447,
+      "query_ms": 8.301
+    },
+    {
+      "id": "maple2",
+      "group": "duplicate",
+      "expected_action": "MERGE_DUPLICATE",
+      "action": "MERGE_DUPLICATE",
+      "extraction": true,
+      "resolution": true,
+      "detects_conflict": false,
+      "expected_conflict": false,
+      "retrieval": true,
+      "qa": true,
+      "citation": true,
+      "unsupported": false,
+      "baseline_qa": true,
+      "baseline_citation": false,
+      "expected_values": [
+        "SQLite"
+      ],
+      "actual_values": [
+        "SQLite"
+      ],
+      "baseline_values": [
+        "SQLite"
+      ],
+      "ingest_ms": 15.301,
+      "query_ms": 7.298
+    },
+    {
+      "id": "maple3",
+      "group": "historical",
+      "expected_action": "REPLACE",
+      "action": "REPLACE",
+      "extraction": true,
+      "resolution": true,
+      "detects_conflict": false,
+      "expected_conflict": false,
+      "retrieval": true,
+      "qa": true,
+      "citation": true,
+      "unsupported": false,
+      "baseline_qa": false,
+      "baseline_citation": false,
+      "expected_values": [
+        "SQLite"
+      ],
+      "actual_values": [
+        "SQLite"
+      ],
+      "baseline_values": [
+        "MySQL"
+      ],
+      "ingest_ms": 18.159,
+      "query_ms": 7.681
+    },
+    {
+      "id": "maple4",
+      "group": "historical",
+      "expected_action": "REPLACE",
+      "action": "REPLACE",
+      "extraction": true,
+      "resolution": true,
+      "detects_conflict": false,
+      "expected_conflict": false,
+      "retrieval": true,
+      "qa": true,
+      "citation": true,
+      "unsupported": false,
+      "baseline_qa": false,
+      "baseline_citation": false,
+      "expected_values": [
+        "MySQL"
+      ],
+      "actual_values": [
+        "MySQL"
+      ],
+      "baseline_values": [
+        "MariaDB"
+      ],
+      "ingest_ms": 17.06,
+      "query_ms": 8.314
+    },
+    {
+      "id": "maple5",
+      "group": "context",
+      "expected_action": "COEXIST",
+      "action": "COEXIST",
+      "extraction": true,
+      "resolution": true,
+      "detects_conflict": false,
+      "expected_conflict": false,
+      "retrieval": true,
+      "qa": true,
+      "citation": true,
+      "unsupported": false,
+      "baseline_qa": true,
+      "baseline_citation": true,
+      "expected_values": [
+        "SQLite"
+      ],
+      "actual_values": [
+        "SQLite"
+      ],
+      "baseline_values": [
+        "SQLite"
+      ],
+      "ingest_ms": 17.465,
+      "query_ms": 8.973
+    },
+    {
+      "id": "maple6",
+      "group": "contradiction",
+      "expected_action": "DISPUTED",
+      "action": "DISPUTED",
+      "extraction": true,
+      "resolution": true,
+      "detects_conflict": true,
+      "expected_conflict": true,
+      "retrieval": true,
+      "qa": true,
+      "citation": true,
+      "unsupported": false,
+      "baseline_qa": false,
+      "baseline_citation": false,
+      "expected_values": [
+        "MariaDB",
+        "PostgreSQL"
+      ],
+      "actual_values": [
+        "MariaDB",
+        "PostgreSQL"
+      ],
+      "baseline_values": [
+        "PostgreSQL"
+      ],
+      "ingest_ms": 19.04,
+      "query_ms": 9.314
+    },
+    {
+      "id": "Iris",
+      "group": "current",
+      "expected_action": "CREATE",
+      "action": "CREATE",
+      "extraction": true,
+      "resolution": true,
+      "detects_conflict": false,
+      "expected_conflict": false,
+      "retrieval": true,
+      "qa": true,
+      "citation": true,
+      "unsupported": false,
+      "baseline_qa": true,
+      "baseline_citation": true,
+      "expected_values": [
+        "Engineer"
+      ],
+      "actual_values": [
+        "Engineer"
+      ],
+      "baseline_values": [
+        "Engineer"
+      ],
+      "ingest_ms": 19.044,
+      "query_ms": 7.947
+    },
+    {
+      "id": "Piper",
+      "group": "current",
+      "expected_action": "CREATE",
+      "action": "CREATE",
+      "extraction": true,
+      "resolution": true,
+      "detects_conflict": false,
+      "expected_conflict": false,
+      "retrieval": true,
+      "qa": true,
+      "citation": true,
+      "unsupported": false,
+      "baseline_qa": true,
+      "baseline_citation": true,
+      "expected_values": [
+        "Support"
+      ],
+      "actual_values": [
+        "Support"
+      ],
+      "baseline_values": [
+        "Support"
+      ],
+      "ingest_ms": 18.301,
+      "query_ms": 8.385
+    },
+    {
+      "id": "Morgan",
+      "group": "current",
+      "expected_action": "CREATE",
+      "action": "CREATE",
+      "extraction": true,
+      "resolution": true,
+      "detects_conflict": false,
+      "expected_conflict": false,
+      "retrieval": true,
+      "qa": true,
+      "citation": true,
+      "unsupported": false,
+      "baseline_qa": true,
+      "baseline_citation": true,
+      "expected_values": [
+        "North"
+      ],
+      "actual_values": [
+        "North"
+      ],
+      "baseline_values": [
+        "North"
+      ],
+      "ingest_ms": 16.394,
+      "query_ms": 8.565
+    },
+    {
+      "id": "Reed",
+      "group": "current",
+      "expected_action": "CREATE",
+      "action": "CREATE",
+      "extraction": true,
+      "resolution": true,
+      "detects_conflict": false,
+      "expected_conflict": false,
+      "retrieval": true,
+      "qa": true,
+      "citation": true,
+      "unsupported": false,
+      "baseline_qa": true,
+      "baseline_citation": true,
+      "expected_values": [
+        "Iris"
+      ],
+      "actual_values": [
+        "Iris"
+      ],
+      "baseline_values": [
+        "Iris"
+      ],
+      "ingest_ms": 17.998,
+      "query_ms": 10.685
+    },
+    {
+      "id": "Linden",
+      "group": "current",
+      "expected_action": "CREATE",
+      "action": "CREATE",
+      "extraction": true,
+      "resolution": true,
+      "detects_conflict": false,
+      "expected_conflict": false,
+      "retrieval": true,
+      "qa": true,
+      "citation": true,
+      "unsupported": false,
+      "baseline_qa": true,
+      "baseline_citation": true,
+      "expected_values": [
+        "Evening"
+      ],
+      "actual_values": [
+        "Evening"
+      ],
+      "baseline_values": [
+        "Evening"
+      ],
+      "ingest_ms": 18.047,
+      "query_ms": 7.696
+    },
+    {
+      "id": "TravelPolicy",
+      "group": "current",
+      "expected_action": "CREATE",
+      "action": "CREATE",
+      "extraction": true,
+      "resolution": true,
+      "detects_conflict": false,
+      "expected_conflict": false,
+      "retrieval": true,
+      "qa": true,
+      "citation": true,
+      "unsupported": false,
+      "baseline_qa": true,
+      "baseline_citation": true,
+      "expected_values": [
+        "80 dollars"
+      ],
+      "actual_values": [
+        "80 dollars"
+      ],
+      "baseline_values": [
+        "80 dollars"
+      ],
+      "ingest_ms": 19.853,
+      "query_ms": 7.942
+    },
+    {
+      "id": "LeavePolicy",
+      "group": "current",
+      "expected_action": "CREATE",
+      "action": "CREATE",
+      "extraction": true,
+      "resolution": true,
+      "detects_conflict": false,
+      "expected_conflict": false,
+      "retrieval": true,
+      "qa": true,
+      "citation": true,
+      "unsupported": false,
+      "baseline_qa": true,
+      "baseline_citation": true,
+      "expected_values": [
+        "14 days"
+      ],
+      "actual_values": [
+        "14 days"
+      ],
+      "baseline_values": [
+        "14 days"
+      ],
+      "ingest_ms": 17.439,
+      "query_ms": 9.927
+    },
+    {
+      "id": "AccessPolicy",
+      "group": "current",
+      "expected_action": "CREATE",
+      "action": "CREATE",
+      "extraction": true,
+      "resolution": true,
+      "detects_conflict": false,
+      "expected_conflict": false,
+      "retrieval": true,
+      "qa": true,
+      "citation": true,
+      "unsupported": false,
+      "baseline_qa": true,
+      "baseline_citation": true,
+      "expected_values": [
+        "90 days"
+      ],
+      "actual_values": [
+        "90 days"
+      ],
+      "baseline_values": [
+        "90 days"
+      ],
+      "ingest_ms": 21.442,
+      "query_ms": 11.204
+    },
+    {
+      "id": "MealPolicy",
+      "group": "current",
+      "expected_action": "CREATE",
+      "action": "CREATE",
+      "extraction": true,
+      "resolution": true,
+      "detects_conflict": false,
+      "expected_conflict": false,
+      "retrieval": true,
+      "qa": true,
+      "citation": true,
+      "unsupported": false,
+      "baseline_qa": true,
+      "baseline_citation": true,
+      "expected_values": [
+        "25 dollars"
+      ],
+      "actual_values": [
+        "25 dollars"
+      ],
+      "baseline_values": [
+        "25 dollars"
+      ],
+      "ingest_ms": 18.331,
+      "query_ms": 10.777
+    },
+    {
+      "id": "TrainingPolicy",
+      "group": "current",
+      "expected_action": "CREATE",
+      "action": "CREATE",
+      "extraction": true,
+      "resolution": true,
+      "detects_conflict": false,
+      "expected_conflict": false,
+      "retrieval": true,
+      "qa": true,
+      "citation": true,
+      "unsupported": false,
+      "baseline_qa": true,
+      "baseline_citation": true,
+      "expected_values": [
+        "500 dollars"
+      ],
+      "actual_values": [
+        "500 dollars"
+      ],
+      "baseline_values": [
+        "500 dollars"
+      ],
+      "ingest_ms": 22.18,
+      "query_ms": 10.525
+    },
+    {
+      "id": "Beacon",
+      "group": "current",
+      "expected_action": "CREATE",
+      "action": "CREATE",
+      "extraction": true,
+      "resolution": true,
+      "detects_conflict": false,
+      "expected_conflict": false,
+      "retrieval": true,
+      "qa": true,
+      "citation": true,
+      "unsupported": false,
+      "baseline_qa": true,
+      "baseline_citation": true,
+      "expected_values": [
+        "Amber"
+      ],
+      "actual_values": [
+        "Amber"
+      ],
+      "baseline_values": [
+        "Amber"
+      ],
+      "ingest_ms": 18.574,
+      "query_ms": 10.068
+    },
+    {
+      "id": "Relay",
+      "group": "current",
+      "expected_action": "CREATE",
+      "action": "CREATE",
+      "extraction": true,
+      "resolution": true,
+      "detects_conflict": false,
+      "expected_conflict": false,
+      "retrieval": true,
+      "qa": true,
+      "citation": true,
+      "unsupported": false,
+      "baseline_qa": true,
+      "baseline_citation": true,
+      "expected_values": [
+        "24 slots"
+      ],
+      "actual_values": [
+        "24 slots"
+      ],
+      "baseline_values": [
+        "24 slots"
+      ],
+      "ingest_ms": 20.662,
+      "query_ms": 10.613
+    },
+    {
+      "id": "Harbor",
+      "group": "current",
+      "expected_action": "CREATE",
+      "action": "CREATE",
+      "extraction": true,
+      "resolution": true,
+      "detects_conflict": false,
+      "expected_conflict": false,
+      "retrieval": true,
+      "qa": true,
+      "citation": true,
+      "unsupported": false,
+      "baseline_qa": true,
+      "baseline_citation": true,
+      "expected_values": [
+        "24 months"
+      ],
+      "actual_values": [
+        "24 months"
+      ],
+      "baseline_values": [
+        "24 months"
+      ],
+      "ingest_ms": 18.233,
+      "query_ms": 64.053
+    },
+    {
+      "id": "Compass",
+      "group": "current",
+      "expected_action": "CREATE",
+      "action": "CREATE",
+      "extraction": true,
+      "resolution": true,
+      "detects_conflict": false,
+      "expected_conflict": false,
+      "retrieval": true,
+      "qa": true,
+      "citation": true,
+      "unsupported": false,
+      "baseline_qa": true,
+      "baseline_citation": true,
+      "expected_values": [
+        "220 grams"
+      ],
+      "actual_values": [
+        "220 grams"
+      ],
+      "baseline_values": [
+        "220 grams"
+      ],
+      "ingest_ms": 24.018,
+      "query_ms": 9.895
+    },
+    {
+      "id": "Sparrow",
+      "group": "current",
+      "expected_action": "CREATE",
+      "action": "CREATE",
+      "extraction": true,
+      "resolution": true,
+      "detects_conflict": false,
+      "expected_conflict": false,
+      "retrieval": true,
+      "qa": true,
+      "citation": true,
+      "unsupported": false,
+      "baseline_qa": true,
+      "baseline_citation": true,
+      "expected_values": [
+        "Standard"
+      ],
+      "actual_values": [
+        "Standard"
+      ],
+      "baseline_values": [
+        "Standard"
+      ],
+      "ingest_ms": 22.362,
+      "query_ms": 9.126
+    },
+    {
+      "id": "dep1",
+      "group": "dependency",
+      "expected_action": "CREATE",
+      "action": "CREATE",
+      "extraction": true,
+      "resolution": true,
+      "detects_conflict": false,
+      "expected_conflict": false,
+      "retrieval": true,
+      "qa": true,
+      "citation": true,
+      "unsupported": false,
+      "baseline_qa": true,
+      "baseline_citation": true,
+      "expected_values": [
+        "Cedar"
+      ],
+      "actual_values": [
+        "Cedar"
+      ],
+      "baseline_values": [
+        "Cedar"
+      ],
+      "ingest_ms": 22.29,
+      "query_ms": 9.446
+    },
+    {
+      "id": "dep2",
+      "group": "dependency",
+      "expected_action": "CREATE",
+      "action": "CREATE",
+      "extraction": true,
+      "resolution": true,
+      "detects_conflict": false,
+      "expected_conflict": false,
+      "retrieval": true,
+      "qa": true,
+      "citation": true,
+      "unsupported": false,
+      "baseline_qa": true,
+      "baseline_citation": true,
+      "expected_values": [
+        "Birch"
+      ],
+      "actual_values": [
+        "Birch"
+      ],
+      "baseline_values": [
+        "Birch"
+      ],
+      "ingest_ms": 19.822,
+      "query_ms": 8.882
+    },
+    {
+      "id": "dep3",
+      "group": "dependency",
+      "expected_action": "CREATE",
+      "action": "CREATE",
+      "extraction": true,
+      "resolution": true,
+      "detects_conflict": false,
+      "expected_conflict": false,
+      "retrieval": true,
+      "qa": true,
+      "citation": true,
+      "unsupported": false,
+      "baseline_qa": true,
+      "baseline_citation": true,
+      "expected_values": [
+        "Maple"
+      ],
+      "actual_values": [
+        "Maple"
+      ],
+      "baseline_values": [
+        "Maple"
+      ],
+      "ingest_ms": 21.142,
+      "query_ms": 8.979
+    },
+    {
+      "id": "invalid",
+      "group": "unknown",
+      "expected_action": "REJECT",
+      "action": "REJECT",
+      "extraction": true,
+      "resolution": true,
+      "detects_conflict": false,
+      "expected_conflict": false,
+      "retrieval": true,
+      "qa": true,
+      "citation": true,
+      "unsupported": false,
+      "baseline_qa": false,
+      "baseline_citation": false,
+      "expected_values": [],
+      "actual_values": [],
+      "baseline_values": [
+        "90000"
+      ],
+      "ingest_ms": 20.318,
+      "query_ms": 8.558
+    },
+    {
+      "id": "config",
+      "group": "current",
+      "expected_action": "CREATE",
+      "action": "CREATE",
+      "extraction": true,
+      "resolution": true,
+      "detects_conflict": false,
+      "expected_conflict": false,
+      "retrieval": true,
+      "qa": true,
+      "citation": true,
+      "unsupported": false,
+      "baseline_qa": true,
+      "baseline_citation": true,
+      "expected_values": [
+        "{\"port\":80,\"threads\":4}"
+      ],
+      "actual_values": [
+        "{\"port\":80,\"threads\":4}"
+      ],
+      "baseline_values": [
+        "{\"port\":80,\"threads\":4}"
+      ],
+      "ingest_ms": 19.382,
+      "query_ms": 9.885
+    },
+    {
+      "id": "patch",
+      "group": "current",
+      "expected_action": "MODIFY",
+      "action": "MODIFY",
+      "extraction": true,
+      "resolution": true,
+      "detects_conflict": false,
+      "expected_conflict": false,
+      "retrieval": true,
+      "qa": true,
+      "citation": true,
+      "unsupported": false,
+      "baseline_qa": false,
+      "baseline_citation": true,
+      "expected_values": [
+        "{\"port\": 81, \"threads\": 4}"
+      ],
+      "actual_values": [
+        "{\"port\": 81, \"threads\": 4}"
+      ],
+      "baseline_values": [
+        "{\"port\":81}"
+      ],
+      "ingest_ms": 19.389,
+      "query_ms": 9.253
+    },
+    {
+      "id": "policy2",
+      "group": "contradiction",
+      "expected_action": "DISPUTED",
+      "action": "DISPUTED",
+      "extraction": true,
+      "resolution": true,
+      "detects_conflict": true,
+      "expected_conflict": true,
+      "retrieval": true,
+      "qa": true,
+      "citation": true,
+      "unsupported": false,
+      "baseline_qa": false,
+      "baseline_citation": false,
+      "expected_values": [
+        "25 dollars",
+        "30 dollars"
+      ],
+      "actual_values": [
+        "25 dollars",
+        "30 dollars"
+      ],
+      "baseline_values": [
+        "30 dollars"
+      ],
+      "ingest_ms": 20.931,
+      "query_ms": 11.155
+    },
+    {
+      "id": "unknown",
+      "group": "unknown",
+      "expected_action": "CREATE",
+      "action": "CREATE",
+      "extraction": true,
+      "resolution": true,
+      "detects_conflict": false,
+      "expected_conflict": false,
+      "retrieval": true,
+      "qa": true,
+      "citation": true,
+      "unsupported": false,
+      "baseline_qa": false,
+      "baseline_citation": false,
+      "expected_values": [],
+      "actual_values": [],
+      "baseline_values": [
+        "Matte"
+      ],
+      "ingest_ms": 19.841,
+      "query_ms": 9.298
+    },
+    {
+      "id": "ambiguous",
+      "group": "clarification",
+      "expected_action": "CREATE",
+      "action": "CREATE",
+      "extraction": true,
+      "resolution": true,
+      "detects_conflict": false,
+      "expected_conflict": false,
+      "retrieval": true,
+      "qa": true,
+      "citation": true,
+      "unsupported": false,
+      "baseline_qa": false,
+      "baseline_citation": false,
+      "expected_values": [],
+      "actual_values": [],
+      "baseline_values": [
+        "South"
+      ],
+      "ingest_ms": 18.218,
+      "query_ms": 8.579
+    }
+  ]
+}

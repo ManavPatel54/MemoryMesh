@@ -1,0 +1,886 @@
+[
+  {
+    "id": "cedar1",
+    "domain": "infrastructure",
+    "subject": "Cedar",
+    "attribute": "database",
+    "value": "SQLite",
+    "text": "Cedar uses SQLite in production.",
+    "date": "2025-01-01",
+    "source": "Operations register",
+    "reliability": 0.95,
+    "context": "production",
+    "action": "CREATE",
+    "question": "Which database does Cedar use in production?",
+    "expected": [
+      "cedar1"
+    ],
+    "group": "current",
+    "expected_values": [
+      "SQLite"
+    ]
+  },
+  {
+    "id": "cedar2",
+    "domain": "infrastructure",
+    "subject": "Cedar",
+    "attribute": "database",
+    "value": "SQLite",
+    "text": "Cedar runs SQLite in production.",
+    "date": "2025-01-01",
+    "source": "Peer review",
+    "reliability": 0.75,
+    "context": "production",
+    "action": "MERGE_DUPLICATE",
+    "question": "Which database does Cedar use in production?",
+    "expected": [
+      "cedar1",
+      "cedar2"
+    ],
+    "group": "duplicate",
+    "expected_values": [
+      "SQLite"
+    ]
+  },
+  {
+    "id": "cedar3",
+    "domain": "infrastructure",
+    "subject": "Cedar",
+    "attribute": "database",
+    "value": "MySQL",
+    "text": "Cedar migrated to MySQL in production.",
+    "date": "2025-03-01",
+    "source": "Operations register",
+    "reliability": 0.95,
+    "context": "production",
+    "action": "REPLACE",
+    "question": "Which database did Cedar use in production in February 2025?",
+    "expected": [
+      "cedar1",
+      "cedar2"
+    ],
+    "group": "historical",
+    "expected_values": [
+      "SQLite"
+    ]
+  },
+  {
+    "id": "cedar4",
+    "domain": "infrastructure",
+    "subject": "Cedar",
+    "attribute": "database",
+    "value": "MariaDB",
+    "text": "Cedar migrated to MariaDB in production.",
+    "date": "2025-05-01",
+    "source": "Operations register",
+    "reliability": 0.95,
+    "context": "production",
+    "action": "REPLACE",
+    "question": "Which database did Cedar use in production on March 1, 2025?",
+    "expected": [
+      "cedar3"
+    ],
+    "group": "historical",
+    "expected_values": [
+      "MySQL"
+    ]
+  },
+  {
+    "id": "cedar5",
+    "domain": "infrastructure",
+    "subject": "Cedar",
+    "attribute": "database",
+    "value": "SQLite",
+    "text": "Cedar uses SQLite in development.",
+    "date": "2025-05-01",
+    "source": "Operations register",
+    "reliability": 0.95,
+    "context": "development",
+    "action": "COEXIST",
+    "question": "Which database does Cedar use in development?",
+    "expected": [
+      "cedar5"
+    ],
+    "group": "context",
+    "expected_values": [
+      "SQLite"
+    ]
+  },
+  {
+    "id": "cedar6",
+    "domain": "infrastructure",
+    "subject": "Cedar",
+    "attribute": "database",
+    "value": "PostgreSQL",
+    "text": "Cedar uses PostgreSQL in production.",
+    "date": "2025-06-01",
+    "source": "Operations register",
+    "reliability": 0.95,
+    "context": "production",
+    "action": "DISPUTED",
+    "question": "Which database does Cedar use in production?",
+    "expected": [
+      "cedar4",
+      "cedar6"
+    ],
+    "group": "contradiction",
+    "expected_values": [
+      "MariaDB",
+      "PostgreSQL"
+    ]
+  },
+  {
+    "id": "birch1",
+    "domain": "infrastructure",
+    "subject": "Birch",
+    "attribute": "database",
+    "value": "SQLite",
+    "text": "Birch uses SQLite in testing.",
+    "date": "2025-01-01",
+    "source": "Operations register",
+    "reliability": 0.95,
+    "context": "testing",
+    "action": "CREATE",
+    "question": "Which database does Birch use in testing?",
+    "expected": [
+      "birch1"
+    ],
+    "group": "current",
+    "expected_values": [
+      "SQLite"
+    ]
+  },
+  {
+    "id": "birch2",
+    "domain": "infrastructure",
+    "subject": "Birch",
+    "attribute": "database",
+    "value": "SQLite",
+    "text": "Birch runs SQLite in testing.",
+    "date": "2025-01-01",
+    "source": "Peer review",
+    "reliability": 0.75,
+    "context": "testing",
+    "action": "MERGE_DUPLICATE",
+    "question": "Which database does Birch use in testing?",
+    "expected": [
+      "birch1",
+      "birch2"
+    ],
+    "group": "duplicate",
+    "expected_values": [
+      "SQLite"
+    ]
+  },
+  {
+    "id": "birch3",
+    "domain": "infrastructure",
+    "subject": "Birch",
+    "attribute": "database",
+    "value": "MySQL",
+    "text": "Birch migrated to MySQL in testing.",
+    "date": "2025-03-01",
+    "source": "Operations register",
+    "reliability": 0.95,
+    "context": "testing",
+    "action": "REPLACE",
+    "question": "Which database did Birch use in testing in February 2025?",
+    "expected": [
+      "birch1",
+      "birch2"
+    ],
+    "group": "historical",
+    "expected_values": [
+      "SQLite"
+    ]
+  },
+  {
+    "id": "birch4",
+    "domain": "infrastructure",
+    "subject": "Birch",
+    "attribute": "database",
+    "value": "MariaDB",
+    "text": "Birch migrated to MariaDB in testing.",
+    "date": "2025-05-01",
+    "source": "Operations register",
+    "reliability": 0.95,
+    "context": "testing",
+    "action": "REPLACE",
+    "question": "Which database did Birch use in testing on March 1, 2025?",
+    "expected": [
+      "birch3"
+    ],
+    "group": "historical",
+    "expected_values": [
+      "MySQL"
+    ]
+  },
+  {
+    "id": "birch5",
+    "domain": "infrastructure",
+    "subject": "Birch",
+    "attribute": "database",
+    "value": "SQLite",
+    "text": "Birch uses SQLite in development.",
+    "date": "2025-05-01",
+    "source": "Operations register",
+    "reliability": 0.95,
+    "context": "development",
+    "action": "COEXIST",
+    "question": "Which database does Birch use in development?",
+    "expected": [
+      "birch5"
+    ],
+    "group": "context",
+    "expected_values": [
+      "SQLite"
+    ]
+  },
+  {
+    "id": "birch6",
+    "domain": "infrastructure",
+    "subject": "Birch",
+    "attribute": "database",
+    "value": "PostgreSQL",
+    "text": "Birch uses PostgreSQL in testing.",
+    "date": "2025-06-01",
+    "source": "Operations register",
+    "reliability": 0.95,
+    "context": "testing",
+    "action": "DISPUTED",
+    "question": "Which database does Birch use in testing?",
+    "expected": [
+      "birch4",
+      "birch6"
+    ],
+    "group": "contradiction",
+    "expected_values": [
+      "MariaDB",
+      "PostgreSQL"
+    ]
+  },
+  {
+    "id": "maple1",
+    "domain": "infrastructure",
+    "subject": "Maple",
+    "attribute": "database",
+    "value": "SQLite",
+    "text": "Maple uses SQLite in staging.",
+    "date": "2025-01-01",
+    "source": "Operations register",
+    "reliability": 0.95,
+    "context": "staging",
+    "action": "CREATE",
+    "question": "Which database does Maple use in staging?",
+    "expected": [
+      "maple1"
+    ],
+    "group": "current",
+    "expected_values": [
+      "SQLite"
+    ]
+  },
+  {
+    "id": "maple2",
+    "domain": "infrastructure",
+    "subject": "Maple",
+    "attribute": "database",
+    "value": "SQLite",
+    "text": "Maple runs SQLite in staging.",
+    "date": "2025-01-01",
+    "source": "Peer review",
+    "reliability": 0.75,
+    "context": "staging",
+    "action": "MERGE_DUPLICATE",
+    "question": "Which database does Maple use in staging?",
+    "expected": [
+      "maple1",
+      "maple2"
+    ],
+    "group": "duplicate",
+    "expected_values": [
+      "SQLite"
+    ]
+  },
+  {
+    "id": "maple3",
+    "domain": "infrastructure",
+    "subject": "Maple",
+    "attribute": "database",
+    "value": "MySQL",
+    "text": "Maple migrated to MySQL in staging.",
+    "date": "2025-03-01",
+    "source": "Operations register",
+    "reliability": 0.95,
+    "context": "staging",
+    "action": "REPLACE",
+    "question": "Which database did Maple use in staging in February 2025?",
+    "expected": [
+      "maple1",
+      "maple2"
+    ],
+    "group": "historical",
+    "expected_values": [
+      "SQLite"
+    ]
+  },
+  {
+    "id": "maple4",
+    "domain": "infrastructure",
+    "subject": "Maple",
+    "attribute": "database",
+    "value": "MariaDB",
+    "text": "Maple migrated to MariaDB in staging.",
+    "date": "2025-05-01",
+    "source": "Operations register",
+    "reliability": 0.95,
+    "context": "staging",
+    "action": "REPLACE",
+    "question": "Which database did Maple use in staging on March 1, 2025?",
+    "expected": [
+      "maple3"
+    ],
+    "group": "historical",
+    "expected_values": [
+      "MySQL"
+    ]
+  },
+  {
+    "id": "maple5",
+    "domain": "infrastructure",
+    "subject": "Maple",
+    "attribute": "database",
+    "value": "SQLite",
+    "text": "Maple uses SQLite in development.",
+    "date": "2025-05-01",
+    "source": "Operations register",
+    "reliability": 0.95,
+    "context": "development",
+    "action": "COEXIST",
+    "question": "Which database does Maple use in development?",
+    "expected": [
+      "maple5"
+    ],
+    "group": "context",
+    "expected_values": [
+      "SQLite"
+    ]
+  },
+  {
+    "id": "maple6",
+    "domain": "infrastructure",
+    "subject": "Maple",
+    "attribute": "database",
+    "value": "PostgreSQL",
+    "text": "Maple uses PostgreSQL in staging.",
+    "date": "2025-06-01",
+    "source": "Operations register",
+    "reliability": 0.95,
+    "context": "staging",
+    "action": "DISPUTED",
+    "question": "Which database does Maple use in staging?",
+    "expected": [
+      "maple4",
+      "maple6"
+    ],
+    "group": "contradiction",
+    "expected_values": [
+      "MariaDB",
+      "PostgreSQL"
+    ]
+  },
+  {
+    "id": "Iris",
+    "domain": "employee",
+    "subject": "Iris",
+    "attribute": "role",
+    "value": "Engineer",
+    "text": "Iris's role is Engineer.",
+    "date": "2025-01-01",
+    "source": "employee handbook",
+    "reliability": 0.85,
+    "context": null,
+    "action": "CREATE",
+    "question": "What is the role for Iris?",
+    "expected": [
+      "Iris"
+    ],
+    "group": "current",
+    "expected_values": [
+      "Engineer"
+    ]
+  },
+  {
+    "id": "Piper",
+    "domain": "employee",
+    "subject": "Piper",
+    "attribute": "team",
+    "value": "Support",
+    "text": "Piper's team is Support.",
+    "date": "2025-01-01",
+    "source": "employee handbook",
+    "reliability": 0.85,
+    "context": null,
+    "action": "CREATE",
+    "question": "What is the team for Piper?",
+    "expected": [
+      "Piper"
+    ],
+    "group": "current",
+    "expected_values": [
+      "Support"
+    ]
+  },
+  {
+    "id": "Morgan",
+    "domain": "employee",
+    "subject": "Morgan",
+    "attribute": "office",
+    "value": "North",
+    "text": "Morgan's office is North.",
+    "date": "2025-01-01",
+    "source": "employee handbook",
+    "reliability": 0.85,
+    "context": null,
+    "action": "CREATE",
+    "question": "What is the office for Morgan?",
+    "expected": [
+      "Morgan"
+    ],
+    "group": "current",
+    "expected_values": [
+      "North"
+    ]
+  },
+  {
+    "id": "Reed",
+    "domain": "employee",
+    "subject": "Reed",
+    "attribute": "manager",
+    "value": "Iris",
+    "text": "Reed's manager is Iris.",
+    "date": "2025-01-01",
+    "source": "employee handbook",
+    "reliability": 0.85,
+    "context": null,
+    "action": "CREATE",
+    "question": "What is the manager for Reed?",
+    "expected": [
+      "Reed"
+    ],
+    "group": "current",
+    "expected_values": [
+      "Iris"
+    ]
+  },
+  {
+    "id": "Linden",
+    "domain": "employee",
+    "subject": "Linden",
+    "attribute": "shift",
+    "value": "Evening",
+    "text": "Linden's shift is Evening.",
+    "date": "2025-01-01",
+    "source": "employee handbook",
+    "reliability": 0.85,
+    "context": null,
+    "action": "CREATE",
+    "question": "What is the shift for Linden?",
+    "expected": [
+      "Linden"
+    ],
+    "group": "current",
+    "expected_values": [
+      "Evening"
+    ]
+  },
+  {
+    "id": "TravelPolicy",
+    "domain": "policy",
+    "subject": "Travel Policy",
+    "attribute": "allowance",
+    "value": "80 dollars",
+    "text": "Travel Policy's allowance is 80 dollars.",
+    "date": "2025-01-01",
+    "source": "policy handbook",
+    "reliability": 0.85,
+    "context": null,
+    "action": "CREATE",
+    "question": "What is the allowance for Travel Policy?",
+    "expected": [
+      "TravelPolicy"
+    ],
+    "group": "current",
+    "expected_values": [
+      "80 dollars"
+    ]
+  },
+  {
+    "id": "LeavePolicy",
+    "domain": "policy",
+    "subject": "Leave Policy",
+    "attribute": "notice",
+    "value": "14 days",
+    "text": "Leave Policy's notice is 14 days.",
+    "date": "2025-01-01",
+    "source": "policy handbook",
+    "reliability": 0.85,
+    "context": null,
+    "action": "CREATE",
+    "question": "What is the notice for Leave Policy?",
+    "expected": [
+      "LeavePolicy"
+    ],
+    "group": "current",
+    "expected_values": [
+      "14 days"
+    ]
+  },
+  {
+    "id": "AccessPolicy",
+    "domain": "policy",
+    "subject": "Access Policy",
+    "attribute": "retention",
+    "value": "90 days",
+    "text": "Access Policy's retention is 90 days.",
+    "date": "2025-01-01",
+    "source": "policy handbook",
+    "reliability": 0.85,
+    "context": null,
+    "action": "CREATE",
+    "question": "What is the retention for Access Policy?",
+    "expected": [
+      "AccessPolicy"
+    ],
+    "group": "current",
+    "expected_values": [
+      "90 days"
+    ]
+  },
+  {
+    "id": "MealPolicy",
+    "domain": "policy",
+    "subject": "Meal Policy",
+    "attribute": "limit",
+    "value": "25 dollars",
+    "text": "Meal Policy's limit is 25 dollars.",
+    "date": "2025-01-01",
+    "source": "policy handbook",
+    "reliability": 0.85,
+    "context": null,
+    "action": "CREATE",
+    "question": "What is the limit for Meal Policy?",
+    "expected": [
+      "MealPolicy"
+    ],
+    "group": "current",
+    "expected_values": [
+      "25 dollars"
+    ]
+  },
+  {
+    "id": "TrainingPolicy",
+    "domain": "policy",
+    "subject": "Training Policy",
+    "attribute": "budget",
+    "value": "500 dollars",
+    "text": "Training Policy's budget is 500 dollars.",
+    "date": "2025-01-01",
+    "source": "policy handbook",
+    "reliability": 0.85,
+    "context": null,
+    "action": "CREATE",
+    "question": "What is the budget for Training Policy?",
+    "expected": [
+      "TrainingPolicy"
+    ],
+    "group": "current",
+    "expected_values": [
+      "500 dollars"
+    ]
+  },
+  {
+    "id": "Beacon",
+    "domain": "product",
+    "subject": "Beacon",
+    "attribute": "color",
+    "value": "Amber",
+    "text": "Beacon's color is Amber.",
+    "date": "2025-01-01",
+    "source": "product handbook",
+    "reliability": 0.85,
+    "context": null,
+    "action": "CREATE",
+    "question": "What is the color for Beacon?",
+    "expected": [
+      "Beacon"
+    ],
+    "group": "current",
+    "expected_values": [
+      "Amber"
+    ]
+  },
+  {
+    "id": "Relay",
+    "domain": "product",
+    "subject": "Relay",
+    "attribute": "capacity",
+    "value": "24 slots",
+    "text": "Relay's capacity is 24 slots.",
+    "date": "2025-01-01",
+    "source": "product handbook",
+    "reliability": 0.85,
+    "context": null,
+    "action": "CREATE",
+    "question": "What is the capacity for Relay?",
+    "expected": [
+      "Relay"
+    ],
+    "group": "current",
+    "expected_values": [
+      "24 slots"
+    ]
+  },
+  {
+    "id": "Harbor",
+    "domain": "product",
+    "subject": "Harbor",
+    "attribute": "warranty",
+    "value": "24 months",
+    "text": "Harbor's warranty is 24 months.",
+    "date": "2025-01-01",
+    "source": "product handbook",
+    "reliability": 0.85,
+    "context": null,
+    "action": "CREATE",
+    "question": "What is the warranty for Harbor?",
+    "expected": [
+      "Harbor"
+    ],
+    "group": "current",
+    "expected_values": [
+      "24 months"
+    ]
+  },
+  {
+    "id": "Compass",
+    "domain": "product",
+    "subject": "Compass",
+    "attribute": "weight",
+    "value": "220 grams",
+    "text": "Compass's weight is 220 grams.",
+    "date": "2025-01-01",
+    "source": "product handbook",
+    "reliability": 0.85,
+    "context": null,
+    "action": "CREATE",
+    "question": "What is the weight for Compass?",
+    "expected": [
+      "Compass"
+    ],
+    "group": "current",
+    "expected_values": [
+      "220 grams"
+    ]
+  },
+  {
+    "id": "Sparrow",
+    "domain": "product",
+    "subject": "Sparrow",
+    "attribute": "edition",
+    "value": "Standard",
+    "text": "Sparrow's edition is Standard.",
+    "date": "2025-01-01",
+    "source": "product handbook",
+    "reliability": 0.85,
+    "context": null,
+    "action": "CREATE",
+    "question": "What is the edition for Sparrow?",
+    "expected": [
+      "Sparrow"
+    ],
+    "group": "current",
+    "expected_values": [
+      "Standard"
+    ]
+  },
+  {
+    "id": "dep1",
+    "domain": "operations",
+    "subject": "Checkout",
+    "attribute": "depends_on",
+    "value": "Cedar",
+    "text": "Checkout depends on Cedar.",
+    "date": "2025-01-01",
+    "source": "Operations register",
+    "reliability": 0.95,
+    "context": null,
+    "action": "CREATE",
+    "question": "What does Checkout depend on?",
+    "expected": [
+      "dep1"
+    ],
+    "group": "dependency",
+    "expected_values": [
+      "Cedar"
+    ]
+  },
+  {
+    "id": "dep2",
+    "domain": "operations",
+    "subject": "Dispatch",
+    "attribute": "depends_on",
+    "value": "Birch",
+    "text": "Dispatch depends on Birch.",
+    "date": "2025-01-01",
+    "source": "Operations register",
+    "reliability": 0.95,
+    "context": null,
+    "action": "CREATE",
+    "question": "What does Dispatch depend on?",
+    "expected": [
+      "dep2"
+    ],
+    "group": "dependency",
+    "expected_values": [
+      "Birch"
+    ]
+  },
+  {
+    "id": "dep3",
+    "domain": "operations",
+    "subject": "Planner",
+    "attribute": "depends_on",
+    "value": "Maple",
+    "text": "Planner depends on Maple.",
+    "date": "2025-01-01",
+    "source": "Operations register",
+    "reliability": 0.95,
+    "context": null,
+    "action": "CREATE",
+    "question": "What does Planner depend on?",
+    "expected": [
+      "dep3"
+    ],
+    "group": "dependency",
+    "expected_values": [
+      "Maple"
+    ]
+  },
+  {
+    "id": "invalid",
+    "domain": "infrastructure",
+    "subject": "Gateway",
+    "attribute": "tcp_port",
+    "value": "90000",
+    "text": "Gateway's tcp port is 90000.",
+    "date": "2025-01-01",
+    "source": "Operations register",
+    "reliability": 0.95,
+    "context": null,
+    "action": "REJECT",
+    "question": "What is the tcp port for Gateway?",
+    "expected": [],
+    "group": "unknown",
+    "expected_values": []
+  },
+  {
+    "id": "config",
+    "domain": "operations",
+    "subject": "Worker",
+    "attribute": "configuration",
+    "value": "{\"port\":80,\"threads\":4}",
+    "text": "Worker's configuration is {\"port\":80,\"threads\":4} in production.",
+    "date": "2025-01-01",
+    "source": "Operations register",
+    "reliability": 0.95,
+    "context": "production",
+    "action": "CREATE",
+    "question": "What is the configuration for Worker?",
+    "expected": [
+      "config"
+    ],
+    "group": "current",
+    "expected_values": [
+      "{\"port\":80,\"threads\":4}"
+    ]
+  },
+  {
+    "id": "patch",
+    "domain": "operations",
+    "subject": "Worker",
+    "attribute": "configuration",
+    "value": "{\"port\":81}",
+    "text": "Worker's configuration was patched to {\"port\":81} in production.",
+    "date": "2025-03-01",
+    "source": "Operations register",
+    "reliability": 0.95,
+    "context": "production",
+    "action": "MODIFY",
+    "question": "What is the configuration for Worker?",
+    "expected": [
+      "patch"
+    ],
+    "group": "current",
+    "expected_values": [
+      "{\"port\": 81, \"threads\": 4}"
+    ]
+  },
+  {
+    "id": "policy2",
+    "domain": "policy",
+    "subject": "Meal Policy",
+    "attribute": "limit",
+    "value": "30 dollars",
+    "text": "Meal Policy's limit is 30 dollars.",
+    "date": "2025-02-01",
+    "source": "Unconfirmed note",
+    "reliability": 0.3,
+    "context": null,
+    "action": "DISPUTED",
+    "question": "Which limit for Meal Policy?",
+    "expected": [
+      "MealPolicy",
+      "policy2"
+    ],
+    "group": "contradiction",
+    "expected_values": [
+      "25 dollars",
+      "30 dollars"
+    ]
+  },
+  {
+    "id": "unknown",
+    "domain": "product",
+    "subject": "Beacon",
+    "attribute": "finish",
+    "value": "Matte",
+    "text": "Beacon's finish is Matte.",
+    "date": "2025-01-01",
+    "source": "Operations register",
+    "reliability": 0.95,
+    "context": null,
+    "action": "CREATE",
+    "question": "What is the finish for Missing Product?",
+    "expected": [],
+    "group": "unknown",
+    "expected_values": []
+  },
+  {
+    "id": "ambiguous",
+    "domain": "employee",
+    "subject": "Reed",
+    "attribute": "office",
+    "value": "South",
+    "text": "Reed's office is South.",
+    "date": "2025-01-01",
+    "source": "Operations register",
+    "reliability": 0.95,
+    "context": null,
+    "action": "CREATE",
+    "question": "Where was Reed previously?",
+    "expected": [],
+    "group": "clarification",
+    "expected_values": []
+  }
+]

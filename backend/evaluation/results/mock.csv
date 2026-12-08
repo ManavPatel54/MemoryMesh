@@ -1,0 +1,43 @@
+id,group,expected_action,action,extraction,resolution,detects_conflict,expected_conflict,retrieval,qa,citation,unsupported,baseline_qa,baseline_citation,expected_values,actual_values,baseline_values,ingest_ms,query_ms
+cedar1,current,CREATE,CREATE,True,True,False,False,True,True,True,False,True,True,['SQLite'],['SQLite'],['SQLite'],54.064,18.834
+cedar2,duplicate,MERGE_DUPLICATE,MERGE_DUPLICATE,True,True,False,False,True,True,True,False,True,False,['SQLite'],['SQLite'],['SQLite'],17.596,8.225
+cedar3,historical,REPLACE,REPLACE,True,True,False,False,True,True,True,False,False,False,['SQLite'],['SQLite'],['MySQL'],21.33,8.424
+cedar4,historical,REPLACE,REPLACE,True,True,False,False,True,True,True,False,False,False,['MySQL'],['MySQL'],['MariaDB'],21.383,8.155
+cedar5,context,COEXIST,COEXIST,True,True,False,False,True,True,True,False,True,True,['SQLite'],['SQLite'],['SQLite'],19.887,7.301
+cedar6,contradiction,DISPUTED,DISPUTED,True,True,True,True,True,True,True,False,False,False,"['MariaDB', 'PostgreSQL']","['MariaDB', 'PostgreSQL']",['PostgreSQL'],20.578,9.957
+birch1,current,CREATE,CREATE,True,True,False,False,True,True,True,False,True,True,['SQLite'],['SQLite'],['SQLite'],16.945,7.935
+birch2,duplicate,MERGE_DUPLICATE,MERGE_DUPLICATE,True,True,False,False,True,True,True,False,True,False,['SQLite'],['SQLite'],['SQLite'],14.414,8.331
+birch3,historical,REPLACE,REPLACE,True,True,False,False,True,True,True,False,False,False,['SQLite'],['SQLite'],['MySQL'],19.014,6.911
+birch4,historical,REPLACE,REPLACE,True,True,False,False,True,True,True,False,False,False,['MySQL'],['MySQL'],['MariaDB'],18.29,7.711
+birch5,context,COEXIST,COEXIST,True,True,False,False,True,True,True,False,True,True,['SQLite'],['SQLite'],['SQLite'],17.542,8.904
+birch6,contradiction,DISPUTED,DISPUTED,True,True,True,True,True,True,True,False,False,False,"['MariaDB', 'PostgreSQL']","['MariaDB', 'PostgreSQL']",['PostgreSQL'],20.953,8.136
+maple1,current,CREATE,CREATE,True,True,False,False,True,True,True,False,True,True,['SQLite'],['SQLite'],['SQLite'],18.447,8.301
+maple2,duplicate,MERGE_DUPLICATE,MERGE_DUPLICATE,True,True,False,False,True,True,True,False,True,False,['SQLite'],['SQLite'],['SQLite'],15.301,7.298
+maple3,historical,REPLACE,REPLACE,True,True,False,False,True,True,True,False,False,False,['SQLite'],['SQLite'],['MySQL'],18.159,7.681
+maple4,historical,REPLACE,REPLACE,True,True,False,False,True,True,True,False,False,False,['MySQL'],['MySQL'],['MariaDB'],17.06,8.314
+maple5,context,COEXIST,COEXIST,True,True,False,False,True,True,True,False,True,True,['SQLite'],['SQLite'],['SQLite'],17.465,8.973
+maple6,contradiction,DISPUTED,DISPUTED,True,True,True,True,True,True,True,False,False,False,"['MariaDB', 'PostgreSQL']","['MariaDB', 'PostgreSQL']",['PostgreSQL'],19.04,9.314
+Iris,current,CREATE,CREATE,True,True,False,False,True,True,True,False,True,True,['Engineer'],['Engineer'],['Engineer'],19.044,7.947
+Piper,current,CREATE,CREATE,True,True,False,False,True,True,True,False,True,True,['Support'],['Support'],['Support'],18.301,8.385
+Morgan,current,CREATE,CREATE,True,True,False,False,True,True,True,False,True,True,['North'],['North'],['North'],16.394,8.565
+Reed,current,CREATE,CREATE,True,True,False,False,True,True,True,False,True,True,['Iris'],['Iris'],['Iris'],17.998,10.685
+Linden,current,CREATE,CREATE,True,True,False,False,True,True,True,False,True,True,['Evening'],['Evening'],['Evening'],18.047,7.696
+TravelPolicy,current,CREATE,CREATE,True,True,False,False,True,True,True,False,True,True,['80 dollars'],['80 dollars'],['80 dollars'],19.853,7.942
+LeavePolicy,current,CREATE,CREATE,True,True,False,False,True,True,True,False,True,True,['14 days'],['14 days'],['14 days'],17.439,9.927
+AccessPolicy,current,CREATE,CREATE,True,True,False,False,True,True,True,False,True,True,['90 days'],['90 days'],['90 days'],21.442,11.204
+MealPolicy,current,CREATE,CREATE,True,True,False,False,True,True,True,False,True,True,['25 dollars'],['25 dollars'],['25 dollars'],18.331,10.777
+TrainingPolicy,current,CREATE,CREATE,True,True,False,False,True,True,True,False,True,True,['500 dollars'],['500 dollars'],['500 dollars'],22.18,10.525
+Beacon,current,CREATE,CREATE,True,True,False,False,True,True,True,False,True,True,['Amber'],['Amber'],['Amber'],18.574,10.068
+Relay,current,CREATE,CREATE,True,True,False,False,True,True,True,False,True,True,['24 slots'],['24 slots'],['24 slots'],20.662,10.613
+Harbor,current,CREATE,CREATE,True,True,False,False,True,True,True,False,True,True,['24 months'],['24 months'],['24 months'],18.233,64.053
+Compass,current,CREATE,CREATE,True,True,False,False,True,True,True,False,True,True,['220 grams'],['220 grams'],['220 grams'],24.018,9.895
+Sparrow,current,CREATE,CREATE,True,True,False,False,True,True,True,False,True,True,['Standard'],['Standard'],['Standard'],22.362,9.126
+dep1,dependency,CREATE,CREATE,True,True,False,False,True,True,True,False,True,True,['Cedar'],['Cedar'],['Cedar'],22.29,9.446
+dep2,dependency,CREATE,CREATE,True,True,False,False,True,True,True,False,True,True,['Birch'],['Birch'],['Birch'],19.822,8.882
+dep3,dependency,CREATE,CREATE,True,True,False,False,True,True,True,False,True,True,['Maple'],['Maple'],['Maple'],21.142,8.979
+invalid,unknown,REJECT,REJECT,True,True,False,False,True,True,True,False,False,False,[],[],['90000'],20.318,8.558
+config,current,CREATE,CREATE,True,True,False,False,True,True,True,False,True,True,"['{""port"":80,""threads"":4}']","['{""port"":80,""threads"":4}']","['{""port"":80,""threads"":4}']",19.382,9.885
+patch,current,MODIFY,MODIFY,True,True,False,False,True,True,True,False,False,True,"['{""port"": 81, ""threads"": 4}']","['{""port"": 81, ""threads"": 4}']","['{""port"":81}']",19.389,9.253
+policy2,contradiction,DISPUTED,DISPUTED,True,True,True,True,True,True,True,False,False,False,"['25 dollars', '30 dollars']","['25 dollars', '30 dollars']",['30 dollars'],20.931,11.155
+unknown,unknown,CREATE,CREATE,True,True,False,False,True,True,True,False,False,False,[],[],['Matte'],19.841,9.298
+ambiguous,clarification,CREATE,CREATE,True,True,False,False,True,True,True,False,False,False,[],[],['South'],18.218,8.579

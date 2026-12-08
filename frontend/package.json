@@ -1,0 +1,27 @@
+{
+  "name": "memorymesh-dashboard",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "overrides": {
+    "rollup": "$rollup"
+  },
+  "scripts": {
+    "dev": "vite --port 5173 --strictPort",
+    "build": "tsc --noEmit && vite build",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "@xyflow/react": "^13.0.3",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.56.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "rollup": "npm:@rollup/wasm-node@4.69.0",
+    "typescript": "~5.9.3",
+    "vite": "^7.2.0"
+  }
+}
