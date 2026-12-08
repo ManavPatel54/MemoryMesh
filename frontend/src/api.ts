@@ -24,11 +24,11 @@ export type Memory = {
   updated_at: string
 }
 
-export async function api<T>(path: string, body?: unknown, timeoutMs = 15000): Promise<T> {
+export async function api<T>(path: string, body?: unknown, timeoutMs = 15000, method = body === undefined ? 'GET' : 'POST'): Promise<T> {
   let response: Response
   try {
     response = await fetch(apiBase + path, {
-      method: body === undefined ? 'GET' : 'POST',
+      method,
       headers: body === undefined ? undefined : { 'Content-Type': 'application/json' },
       body: body === undefined ? undefined : JSON.stringify(body),
       signal: AbortSignal.timeout(timeoutMs),

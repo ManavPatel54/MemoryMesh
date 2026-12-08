@@ -1,219 +1,155 @@
-# MemoryMesh
+# MemoryMesh — Conflict-Aware and Temporal AI Memory Engine
 
-When two sources disagree, which claim should an assistant trust, for which environment, and at what date? MemoryMesh stores claims with evidence, confidence, scope and effective intervals. Its decision engine records whether new information creates a fact, corroborates one, replaces or modifies it, coexists with it, is rejected, or needs review. Conventional passage retrieval supplies candidates. MemoryMesh also tracks what happened to each assertion and cites the applicable versions in its answer.
+![Python 3.11](https://img.shields.io/badge/Python-3.11-3776AB) ![React](https://img.shields.io/badge/React-TypeScript-146658) ![SQLite](https://img.shields.io/badge/Storage-SQLite-003B57)
+
+An assistant that remembers both “the server uses SQLite” and “the server uses MySQL” needs to know whether the database changed, the statements describe different environments, or the sources disagree. MemoryMesh makes that decision explicit. It stores each claim with its source, context and effective dates, then retrieves the versions that answer the user’s question.
+
+## Key Features
+
+- **Conversational memory.** A single chat message can supply several facts and ask a question. Chat extracts durable user assertions, answers follow-ups, and displays memory decisions beneath the reply. Conversations persist across restarts; deleting a transcript preserves its long-term memories and evidence.
+- **Semantic search and duplicate detection.** Model-compatible embeddings and cosine similarity find candidate memories. Equivalent values with matching scope can share a memory while retaining separate supporting observations.
+- **Conflict resolution.** An explicit, dated change can replace a value or modify a configuration. Different contexts can coexist. Unresolved contradictions go to the Conflict Center with both claims available for review.
+- **Temporal and context-aware Q&A.** Ask about current knowledge, a historical date, a period, or a particular environment. Answers include supporting passages, effective dates, confidence and dispute warnings.
+- **Knowledge graph and dependency impact.** Explore entities, sources and memory versions. Follow a replacement or dependency edge to inspect which facts a change may affect.
+- **Provenance and confidence.** Each ingested assertion links to its source passage. Confidence combines source reliability, evidence quality and corroboration; the dashboard summarizes memory statuses and decisions.
+
+## System Architecture
 
 ```mermaid
-flowchart LR
-    UI[React and TypeScript] --> API[FastAPI]
-    API --> Extract[Gemini or deterministic mock]
-    Extract --> Decide[Ground and resolve claims]
-    Decide --> DB[(SQLite via SQLAlchemy)]
-    DB --> Retrieve[Temporal and context filters]
-    Retrieve --> Answer[Answer with citations]
-    DB --> Graph[Graph and analytics]
-    Answer --> UI
-    Graph --> UI
+flowchart TD
+    UI["React interface: Chat, Ask, Ingestion, Graph and Overview"] --> API["FastAPI"]
+    API --> Turn["Interpret chat turn with recent dialogue"]
+    API -->|Source passage| Extract["Extract and ground user assertions"]
+    Turn -->|User assertions| Extract
+    Extract --> Resolve["Compare scope, values, dates and evidence"]
+    DB[(SQLite)] -->|Candidate memories and cached vectors| Resolve
+    Resolve -->|Versions, provenance, relationships and decisions| DB
+    Turn -->|Question or follow-up| Retrieve["Filter by entity, context and effective time"]
+    API -->|Direct question| Retrieve
+    DB --> Retrieve
+    Retrieve --> Reply["Compose answer with evidence and warnings"]
+    Reply --> UI
+    DB --> Views["Graph, inspector and analytics"]
+    Views --> UI
 ```
 
-### Recruitment submission
+Gemini handles hosted language and embedding tasks. Python applies the resolution and temporal rules. A deterministic mock provider supports offline demonstrations and regression tests. [Architecture](docs/ARCHITECTURE.md) · [API guide](docs/API.md)
 
-The executed offline evaluation scored 42/42 on structured answer correctness and 42/42 on exact citations. The lexical baseline scored 28/42 and 26/42 respectively. These figures describe the deterministic fixture. The complete regression suite passed 112 tests, with seven live tests skipped. All five Edge tests and the frontend production build passed.
+## Technology Stack
 
-[Start the seven-passage demo](DEMO.md) · [Evaluation and baseline methodology](docs/EVALUATION.md) · [Machine-readable results](backend/evaluation/results/mock.json) · [Local API guide](docs/API.md)
+| Layer | Implementation |
+|---|---|
+| Frontend | React, TypeScript, Vite, React Flow, React Markdown |
+| Backend | Python 3.11, FastAPI, Pydantic, Uvicorn |
+| Persistence | SQLite, SQLAlchemy, transactional schema migrations |
+| Language model | Gemini Developer API via `google-genai`; template default `gemini-3.1-flash-lite` |
+| Embeddings and search | Gemini embeddings; template default `gemini-embedding-001`, 768 dimensions; SQLite vector cache and Python cosine similarity |
+| Testing and evaluation | Pytest, FastAPI TestClient, Playwright with Edge, deterministic mock provider |
 
-Future evaluation should add independently labeled paraphrases, more disputed examples and a larger multi-user load test. Free Tier Gemini tests remain opt-in and separate from the offline benchmark.
+## Installation and Setup
 
-MemoryMesh ingests natural-language passages into sourced, time-scoped memories. The ingestion service attaches corroborating evidence to duplicates and records overlapping different values for review. Structured manual entry continues to create independent records. The dashboard supports both workflows and semantic search.
+The commands below use Windows PowerShell. Install Git, Python 3.11 with the Windows launcher, and Node.js 22.12+ on the 22.x line or Node.js 24.x with npm. Browser tests also require Microsoft Edge.
 
-Phase 2 is available in **Ingestion**. The default cloud provider is Google's Gemini Developer API for extraction, semantic classification and embeddings. The deterministic mock supports offline tests and demos. For supported demo sentences, hosted configuration, API examples and a PowerShell walkthrough, see the [ingestion guide](docs/INGESTION.md).
-
-## Run on Windows 11
-
-Use PowerShell with Python 3.11, Node.js 22.12 or newer on the 22.x or 24.x line, and npm. The Windows browser tests use Microsoft Edge. All paths below assume the project is in `D:\MemoryMesh`.
-
-**Terminal 1 · API**
+**Clone and install** from the directory where you want the project:
 
 ```powershell
-Set-Location D:\MemoryMesh\backend
-python --version
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-if (!(Test-Path .env)) { Copy-Item .env.example .env }
-$env:AI_MODE = 'gemini'
-$secret = Read-Host 'Gemini Free Tier project API key' -AsSecureString
-$env:GEMINI_API_KEY = [System.Net.NetworkCredential]::new('', $secret).Password
+git clone https://github.com/ManavPatel54/MemortyMesh.git MemoryMesh
+Set-Location MemoryMesh
+py -3.11 -m venv backend\.venv
+.\backend\.venv\Scripts\python.exe -m pip install -r backend\requirements.txt
+if (!(Test-Path backend\.env)) { Copy-Item backend\.env.example backend\.env }
+npm.cmd --prefix frontend ci
+```
+
+**Choose a provider** in `backend\.env` before starting the API:
+
+| Mode | Settings | Use |
+|---|---|---|
+| Offline | `AI_MODE=mock` | Reproducible extraction, search and Q&A for supported English patterns. No API key needed. |
+| Hosted | `AI_MODE=gemini` and `GEMINI_API_KEY` | Natural-language chat and hosted embeddings. Use a key from an explicitly selected Gemini Free Tier project with available quota. |
+
+Keep the key in the ignored backend environment file or a shell environment variable. Shell variables take precedence. Hosted mode sends relevant text to Google. [Configuration template](backend/.env.example) · [Provider settings](docs/INGESTION.md)
+
+**Start the application** in two terminals, each initially at the repository root:
+
+```powershell
+# Terminal 1
+Set-Location backend
 .\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
 
-On first startup the API creates `backend\data\memorymesh.db`. Existing Phase 1 databases upgrade in place in a transaction. To keep an independent backup, stop the server cleanly and copy the database before upgrading. On later runs, use the final command from the backend directory. The API exposes [interactive documentation](http://127.0.0.1:8000/docs) and a [database health check](http://127.0.0.1:8000/api/health).
-
-**Terminal 2 · Dashboard**
-
 ```powershell
-Set-Location D:\MemoryMesh\frontend
-npm.cmd ci
-npm.cmd run dev -- --host 127.0.0.1
+# Terminal 2
+npm.cmd --prefix frontend run dev -- --host 127.0.0.1
 ```
 
-Open the [dashboard](http://127.0.0.1:5173). Use **New memory**, enter a subject, attribute and value, and select **Add source**. Save the source, enter a confidence percentage, then select **Save memory**. Select the subject in the register to inspect its provenance and validity. A saved source can be reused across memories. The **Sources** view also accepts independent source entries.
+Open [Chat with MemoryMesh](http://127.0.0.1:5173) or the [interactive API documentation](http://127.0.0.1:8000/docs). The default database is `backend/data/memorymesh.db`.
 
-## Configuration
+## Application Workflow
 
-| Setting | Meaning |
-| --- | --- |
-| `DATABASE_URL` | SQLite URL. Relative file paths resolve from the backend directory. |
-| `CORS_ORIGINS` | Comma-separated browser origins. The default allows localhost and 127.0.0.1 on port 5173. |
-| `VITE_API_BASE_URL` | Dashboard API base, including `/api`. Defaults to `http://127.0.0.1:8000/api`. Set in the frontend shell before starting Vite or building. |
+1. **Capture.** Chat separates assertions from requests. Only user-authored passages enter extraction; assistant replies stay in the transcript. The Ingestion page also accepts passages with explicit source and reliability information.
+2. **Resolve and persist.** Grounded facts are compared with stored candidates. The engine records the action, preserves source evidence, and links affected versions. A validated replacement closes the previous interval at the new version’s start.
+3. **Retrieve and answer.** The query service interprets the subject, environment and date, then retrieves eligible versions. Chat uses the evidence and recent dialogue to compose a reply. The interface identifies local responses and provider failures.
 
-Backend environment variables take precedence over `backend\.env`. Ingestion stores the original text locally. Use short citations or locators as references. The application targets a single trusted user on loopback. Gemini mode sends passages, classification inputs and embedding inputs to Google. See the [provider settings](docs/INGESTION.md#provider-settings).
+## Demo and Usage
 
-## API
+Select **mock mode**, start a new conversation, and use a fresh subject in an empty workspace. Send these messages in order:
 
-| Method | Route | Behavior |
-| --- | --- | --- |
-| GET | `/api/health` | Check API and database connectivity |
-| POST | `/api/sources` | Save a title, kind and optional reference, returning 201 |
-| GET | `/api/sources` | List source metadata, newest first |
-| POST | `/api/memories` | Create one ACTIVE assertion with one or more existing sources, returning 201 |
-| GET | `/api/memories` | List stored versions, newest first |
-| GET | `/api/memories/{id}` | Read a memory by UUID, returning 404 if missing |
-| POST | `/api/ingest` | Extract facts and return a transactional decision receipt |
-| GET | `/api/ingestion/config` | Read provider mode and model metadata |
-| GET | `/api/ingestion/history` | List submission summaries |
-| POST | `/api/memories/search` | Rank compatible embeddings with optional subject and attribute filters |
-| GET | `/api/memories/{id}/sources` | Read linked sources and their supporting excerpts |
-| GET | `/api/conflicts` | List potential conflicts and their paired memory IDs |
+| Message | Expected result |
+|---|---|
+| `Server Cobalt uses Python 3.10 in production from 2025-01-01.` | Creates the original sourced memory. |
+| `Server Cobalt upgraded from Python 3.10 to Python 3.12 in production from 2025-03-01.` | Activates 3.12 and closes the 3.10 interval on March 1. |
+| `Which Python version did Server Cobalt use in production in February 2025?` | Returns 3.10 with its supporting passage. |
+| `Server Cobalt uses Python 3.13 in production.` | Flags a dispute with 3.12 and asks for clarification. |
 
-For example, run these commands against the local development API to add an entry. Each invocation creates real records.
+Open **Knowledge Graph → Complete memory history** to inspect the replacement and contradiction edges. For a disposable workspace with seeded data and a guided presentation, follow the [demo walkthrough](DEMO.md).
 
-```powershell
-$apiBase = 'http://127.0.0.1:8000/api'
-$sourceBody = @{ title = 'Design meeting'; kind = 'Note'; reference = 'Agenda item 2' } | ConvertTo-Json
-$source = Invoke-RestMethod -Method Post -Uri "$apiBase/sources" -ContentType 'application/json' -Body $sourceBody
-$memoryBody = @{
-    subject = 'MemoryMesh'
-    attribute = 'database'
-    value = 'SQLite'
-    confidence = 0.95
-    source_ids = @($source.id)
-} | ConvertTo-Json
-$memory = Invoke-RestMethod -Method Post -Uri "$apiBase/memories" -ContentType 'application/json' -Body $memoryBody
-Invoke-RestMethod -Uri "$apiBase/memories/$($memory.id)"
-```
+## Evaluation and Benchmark Results
 
-The manual API accepts confidence in the range 0–1. The UI uses percentages. Supply manual timestamps with an offset or `Z`. Omitting `valid_from` in manual entry uses the current UTC time. Ingestion preserves a missing effective start as null. Omitting `valid_until` leaves the validity interval open. Invalid fields, intervals and source references return 422 with a description. Database availability errors return 503.
+The saved offline run exercised the real API against temporary SQLite data: **42 synthetic submissions and questions**, producing **39 memories**. The baseline ranked the same available passages by keyword overlap.
 
-The cloud configuration uses `AI_PROVIDER=gemini`, `EMBEDDING_PROVIDER=gemini`, `GEMINI_MODEL=gemini-3.1-flash-lite` and `GEMINI_EMBEDDING_MODEL=gemini-embedding-001`. Use an unbilled Free Tier project key for both model calls. Eligibility and quotas depend on the Google project. See [provider configuration and the two real-provider smoke commands](docs/INGESTION.md#provider-settings).
+| Scored task | MemoryMesh | Keyword baseline |
+|---|---:|---:|
+| Structured question answering | 42/42 | 28/42 |
+| Exact supporting citations | 42/42 | 26/42 |
+| Historical questions | 6/6 | 0/6 |
+| Questions involving contradictions | 4/4 | 0/4 |
 
-## Verification
+On this fixture, all 42 extraction and resolution decisions matched their expected outputs. Median in-process latency was **19.04 ms** for ingestion and **8.89 ms** for Q&A across 42 calls each. These measurements use mocked inference and exclude live Gemini latency. They characterize the authored scenarios and do not establish accuracy on unrestricted conversation. [Scoring methodology](docs/EVALUATION.md) · [Measured results and sample sizes](backend/evaluation/results/SUMMARY.md)
 
-Google lists both default models for standard Free Tier use. Use an unbilled project key with available quota. MemoryMesh reports a quota failure as HTTP 429 and retries temporary service errors at most twice. The SQLite cache also reuses vectors across restarts when two historical memories have identical embedding inputs. [Google model pricing](https://ai.google.dev/gemini-api/docs/pricing/) · [PowerShell configuration and separate live tests](docs/INGESTION.md#provider-settings)
+## Testing
 
-Run after installing both projects. The browser suite starts its own servers on ports 8101 and 5174 and uses a temporary database. Leave those ports free. Pytest also creates temporary databases.
+Run from the repository root after installation. The default backend and browser suites use isolated databases and consume no Gemini quota.
 
 ```powershell
-Set-Location D:\MemoryMesh\backend
+Push-Location backend
 .\.venv\Scripts\python.exe -m pytest -q
-Set-Location D:\MemoryMesh\frontend
-npm.cmd run build
-npm.cmd run test:e2e
+.\.venv\Scripts\python.exe -m evaluation.run
+Pop-Location
+npm.cmd --prefix frontend run build
+npm.cmd --prefix frontend run test:e2e
 ```
 
-For a manual persistence check, create a sourced memory, record its UUID, stop the API with Ctrl+C, then start it again using the same database URL. Refresh the dashboard, open the subject and compare its UUID, value and sources. Submit a different value for the same subject and attribute and check that both entries remain visible.
+## Project Structure
 
-[Architecture and file responsibilities](docs/ARCHITECTURE.md) · [Verification results and limitations](PROGRESS.md) · [Contributor instructions](AGENTS.md)
+```text
+backend/
+  app/          API routes, schemas, persistence, providers and memory services
+  tests/        API, migration, provider and memory-rule regression tests
+  evaluation/   Synthetic scenarios, evaluator, baseline, demo seed and results
+frontend/
+  src/          Chat, ingestion, retrieval, conflict review, graph and dashboard
+  tests/        Playwright browser workflows
+docs/           Architecture, API, ingestion and evaluation guides
+DEMO.md         Reproducible demonstration
+```
 
-## Phase 3 walkthrough
+## Limitations and Future Improvements
 
-Open **Conflict Center** to review both claims and record a decision. Open **Memory details** in the register for version history. Startup applies schema version 4 automatically. Use the existing Windows setup commands above. To try the workflow with a disposable mock database, start these commands in separate PowerShell terminals.
+MemoryMesh targets one trusted local user and a small knowledge register. Historical answers use effective dates and the evidence available today; an unknown start cannot establish that a fact held on an earlier date. Confidence is a heuristic, and dependency impact identifies candidates for review. Future work includes independently labeled paraphrase tests, larger retrieval benchmarks, and authentication and isolation for shared deployments.
 
-~~~powershell
-Set-Location D:\MemoryMesh\backend
-.\.venv\Scripts\python.exe -m tests.serve_browser
-~~~
+## Author
 
-~~~powershell
-Set-Location D:\MemoryMesh\frontend
-$env:VITE_API_BASE_URL = 'http://127.0.0.1:8101/api'
-npm.cmd run dev -- --host 127.0.0.1 --port 5174
-~~~
+**Manav Kalavadiya** · [GitHub: ManavPatel54](https://github.com/ManavPatel54)
 
-At http://127.0.0.1:5174 submit these passages with the same source and reliability 0.95.
-
-| Passage | Expected decision |
-| --- | --- |
-| Server A uses SQLite in production from 2025-01-01. | CREATE |
-| Server A migrated to MySQL in production from 2025-03-01. | REPLACE. The SQLite version ends on March 1. |
-| Server A uses PostgreSQL. | DISPUTED. Context and effective start are unknown. |
-
-If a reviewer confirms a separate deployment, select COEXIST and enter the evidence in the rationale. The audit now has four decisions. Manual review is a trusted local demo feature without authentication.
-
-| API | Contract |
-| --- | --- |
-| GET /api/conflicts | Summary with resolved flag |
-| GET /api/conflicts/{id} | Pair of claims with sources, reliability and evidence |
-| POST /api/conflicts/{id}/resolve | Accepts action (COEXIST, REJECT, REPLACE) and rationale. Identical retries return the original event. Incompatible requests return 409. |
-| GET /api/resolutions | Phase 3 events, latest first |
-| GET /api/memories/{id}/history | Connected replacement and modification versions |
-| GET /api/memories/{id}/relationships | Typed incoming and outgoing edges |
-| POST /api/ingest | Each new decision includes resolution_action and affected_ids |
-For a dated migration at default reliability, use the same source and name both endpoints, for example “Node Cedar migrated from Python 3.10 to Python 3.12 in production, effective March 1, 2026.” The predecessor must already match that environment and earlier version. An identical submission replays its original receipt.
-
-### Reviewing a migration
-
-Submit the observation and migration separately, select the same source, and set the effective date on each submission. Check **Valid from** on the returned fact. A migration can carry its old value as transition evidence. Inspect the register and version history to see the two stored versions. The API keeps effective time separate from submission time.
-
-To preview repairs for existing records and run the opt-in hosted workflow, use PowerShell. The preview opens the selected database read-only. The hosted test uses a new disposable database and requires the configured Free Tier key.
-
-~~~powershell
-Set-Location D:\MemoryMesh\backend
-.\.venv\Scripts\python.exe -m app.reconcile --database data/memorymesh.db --subject 'Server Omega'
-.\.venv\Scripts\python.exe -m app.reconcile --database data/memorymesh.db --subject 'Server Gamma'
-$env:AI_MODE = 'gemini'
-.\.venv\Scripts\python.exe -m pytest -q tests/test_gemini_live.py::test_live_transition_workflow --live-gemini
-~~~
-The ingestion form previews its submitted effective date. For a disputed transition, inspect the decision checks in Conflict Center. Unknown dates remain explicit.
-Resubmitting the exact same observation with its missing effective date can fill the existing memory start. Both submission receipts remain available. After a restart, a matching saved Gemini extraction can supply the original claims when the submission date changes between unknown and known. A different known start, source or passage can identify a separate observation.
-
-To start the already-configured checkout, use two PowerShell terminals. The backend loads its existing settings from `backend\.env`.
-
-~~~powershell
-Set-Location D:\MemoryMesh\backend
-$env:AI_MODE = 'gemini'
-.\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
-~~~
-
-~~~powershell
-Set-Location D:\MemoryMesh\frontend
-$env:VITE_API_BASE_URL = 'http://127.0.0.1:8000/api'
-npm.cmd run dev -- --host 127.0.0.1 --port 5173 --strictPort
-~~~
-
-## Phase 4 · Ask MemoryMesh
-
-Use the two startup commands above. Open **Ask MemoryMesh**, enter the subject, context and time directly in your question. For a disposable demo, use the two Phase 3 walkthrough commands on ports 8101 and 5174. Ingest the two dated Server A database passages in that walkthrough at reliability 0.95. Ask “Which database?” for subject Server A and context production on February 28 and March 1, 2025. Expect SQLite then MySQL. Ask “Show the database history for Server A in production” to inspect both versions and their supersession edge.
-
-~~~powershell
-$body = @{question='Which database?'; subject='Server A'; context='production'; as_of='2025-02-28'} | ConvertTo-Json
-Invoke-RestMethod -Method Post -Uri 'http://127.0.0.1:8101/api/query' -ContentType 'application/json' -Body $body
-~~~
-
-A query with no matching evidence returns the following JSON in mock mode for a structured lookup.
-
-~~~json
-{"answer":"There isn’t enough evidence in the stored memories to answer this question.","memory_ids":[],"evidence":[],"warnings":[],"retrieval_mode":"structured","answer_mode":"deterministic","provider_mode":"mock","provider_status":"not_requested","relationships":[]}
-~~~
-
-Successful answers carry memory IDs, stored facts, confidence, status, effective bounds, linked sources and available excerpts with submission times and reliability. Manual records can lack passages or reliability. Search also accepts optional context and as_of. GET /api/memories/{id}/history follows replacement and modification links. POST /api/memories/{id}/dependencies accepts {"target_id":"<memory UUID>"} for an evidenced dependency. GET /api/memories/{id}/impact returns potentially affected memory IDs, including dependents of earlier versions.
-
-Run the backend pytest, production build and Edge suite using the Verification commands above. Default tests use disposable databases and offline providers. In Gemini mode an ambiguous question can send the question and candidate fact fields to the configured provider.
-
-Ask accepts questions such as “Which database did Server A use in production in February 2026?” The interpretation below the answer shows the recognized scope. Months and years include every intersecting known-start validity interval. An exact date uses midnight UTC, and last month uses the preceding UTC calendar month. Before excludes the named period and after begins at its exclusive end. Previously without a date prompts for clarification. Optional API fields still take precedence. Ambiguous property wording may use Gemini to select from stored attribute names; Python resolves dates and applies all filters.
-
-## Phase 5 · Knowledge Graph and analytics
-
-Start the existing API and dashboard with the Windows commands above. Overview displays counts, confidence, decision outcomes, recent ingestion days and changes. Refresh records to reload the statistics. Choose Knowledge Graph in the sidebar, select a view and use Refresh graph to apply filters. Drag nodes or pan the canvas, use the zoom and fit controls, or reset the layout.
-
-For an isolated walkthrough, use the two disposable mock server commands in the Phase 3 walkthrough. Submit the two dated Server A passages there, then open Complete memory history, search for Server A and refresh. Select MySQL to inspect its sources, effective dates and replacement history. Compare the historical views on February 28 and March 1, 2025. Click an entity for its visible timeline or a source for the memories it supports.
-
-GET /api/graph accepts mode=current|history|historical, as_of (UTC date), entity (substring), context (exact), status and limit (1–200 memories, default 80). GET /api/graph/memories/{id} returns local inspector details. GET /api/analytics returns whole-register counts and recent activity. Graph and analytics requests perform no inference.
+Developed for **SpectoV National Hackathon**.

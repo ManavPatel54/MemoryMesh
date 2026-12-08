@@ -1,6 +1,7 @@
 import { lazy, Suspense } from 'react'
 import './Explorer.css'
 import { Analytics } from './Analytics'
+import { Chat } from './Chat'
 import { Ask } from './Ask'
 import { useCallback, useEffect, useState } from 'react'
 import { api, errorText, type Memory, type Source } from './api'
@@ -11,7 +12,7 @@ import { Ingestion } from './Ingestion'
 
 const Explorer = lazy(() => import('./Explorer').then(module => ({default:module.Explorer})))
 
-type Page = 'graph' | 'ask' | 'conflicts' | 'overview' | 'sources' | 'ingestion'
+type Page = 'chat' | 'graph' | 'ask' | 'conflicts' | 'overview' | 'sources' | 'ingestion'
 type Store = { memories: Memory[], sources: Source[] }
 const date = (raw: string) => new Date(raw).toLocaleDateString(undefined, {year: 'numeric', month: 'short', day: 'numeric'})
 const time = (raw: string) => new Date(raw).toLocaleString()
@@ -25,7 +26,7 @@ function Empty({source, searching}: {source: boolean, searching: boolean}) {
 }
 
 export function App() {
-  const [page, setPage] = useState<Page>('overview')
+  const [page, setPage] = useState<Page>('chat')
   const [store, setStore] = useState<Store | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
@@ -70,6 +71,7 @@ export function App() {
   return <div className="app">
     <aside><div className="brand"><span className="brand-mark"><Icon name="network" size={25}/></span>MemoryMesh</div>
       <nav aria-label="Workspace"><span className="nav-caption">Workspace</span>
+        <button aria-current={page === 'chat' ? 'page' : undefined} onClick={() => navigate('chat')}><Icon name="network"/> Chat with MemoryMesh</button>
         <button aria-current={page === 'overview' ? 'page' : undefined} onClick={() => navigate('overview')}><Icon name="overview"/> Overview</button>
         <button aria-current={page === 'conflicts' ? 'page' : undefined} onClick={() => navigate('conflicts')}><Icon name="layers"/> Conflict Center</button>
         <button aria-current={page === 'graph' ? 'page' : undefined} onClick={() => navigate('graph')}><Icon name="network"/> Knowledge Graph</button>
@@ -78,9 +80,9 @@ export function App() {
         <button aria-current={sourcePage ? 'page' : undefined} onClick={() => navigate('sources')}><Icon name="source"/> Sources</button></nav>
       <div className="sidebar-foot"><Icon name="storage"/> Local workspace</div>
     </aside>
-    <main><div className="topbar"><span className="crumb">Workspace <Icon name="right" size={13}/> <b>{page === 'graph' ? 'Knowledge Graph' : page === 'ask' ? 'Ask MemoryMesh' : page === 'conflicts' ? 'Conflict Center' : page === 'ingestion' ? 'Ingestion' : sourcePage ? 'Sources' : 'Overview'}</b></span>
+    <main><div className="topbar"><span className="crumb">Workspace <Icon name="right" size={13}/> <b>{page === 'chat' ? 'Chat' : page === 'graph' ? 'Knowledge Graph' : page === 'ask' ? 'Ask MemoryMesh' : page === 'conflicts' ? 'Conflict Center' : page === 'ingestion' ? 'Ingestion' : sourcePage ? 'Sources' : 'Overview'}</b></span>
       <span className={'connection ' + connection.toLowerCase()} role="status"><i/>Backend {connection.toLowerCase()}</span></div>
-      {page === 'graph' ? <Suspense fallback={<p>Loading graph…</p>}><Explorer/></Suspense> : page === 'ask' ? <Ask/> : page === 'conflicts' ? <ConflictCenter onSaved={refresh}/> : page === 'ingestion' ? <Ingestion sources={store?.sources ?? []} onSaved={refresh}/> :
+      {page === 'chat' ? <Chat onChange={refresh}/> : page === 'graph' ? <Suspense fallback={<p>Loading graph…</p>}><Explorer/></Suspense> : page === 'ask' ? <Ask/> : page === 'conflicts' ? <ConflictCenter onSaved={refresh}/> : page === 'ingestion' ? <Ingestion sources={store?.sources ?? []} onSaved={refresh}/> :
       <div className="content"><header className="page-head"><div><h1>{title}</h1>
         <p>{sourcePage ? 'Manage the references behind your memories.' : 'Manage structured memories and trace them back to their sources.'}</p></div>
         <button className="primary" disabled={loading || !store} onClick={create}><Icon name="plus"/>New {sourcePage ? 'source' : 'memory'}</button></header>

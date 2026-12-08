@@ -74,4 +74,4 @@ def test_populated_schema_three_upgrade(ledger):
     assert submit("Server A uses SQLite.").submission_id == receipt.submission_id
     with engine.connect() as conn:
         assert conn.exec_driver_sql("PRAGMA foreign_key_check").all() == []
-        assert conn.exec_driver_sql("PRAGMA user_version").scalar() == 4
+        assert conn.exec_driver_sql("PRAGMA user_version").scalar() == 5

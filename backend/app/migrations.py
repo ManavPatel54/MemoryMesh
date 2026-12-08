@@ -7,6 +7,7 @@ from sqlalchemy.schema import CreateTable
 from .services.resolution import DecisionEvent
 from .database import Base
 from .models import Memory
+from .models.chat import Conversation, Message
 from .models import ingestion  # Register additive Phase 2 tables.
 from .services.semantic import input_hash, representation
 
@@ -34,7 +35,7 @@ def migrate(engine: Engine) -> None:
         try:
             conn.exec_driver_sql("BEGIN IMMEDIATE")
             version = conn.exec_driver_sql("PRAGMA user_version").scalar_one()
-            if version > 4:
+            if version > 5:
                 raise ValueError("This database requires a newer MemoryMesh version.")
             if version < 2:
                 if inspect(conn).has_table("memories"):
@@ -72,6 +73,10 @@ def migrate(engine: Engine) -> None:
                 conn.exec_driver_sql("PRAGMA user_version=4")
                 if conn.exec_driver_sql("PRAGMA foreign_key_check").first():
                     raise ValueError("Foreign-key integrity check failed. Migration rolled back.")
+            if version < 5:
+                Conversation.__table__.create(conn, checkfirst=True)
+                Message.__table__.create(conn, checkfirst=True)
+                conn.exec_driver_sql("PRAGMA user_version=5")
             conn.commit()
         finally:
             conn.rollback()

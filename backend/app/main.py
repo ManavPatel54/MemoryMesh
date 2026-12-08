@@ -11,6 +11,7 @@ from .database import open_database
 from .migrations import migrate
 from .routers.resolutions import router as resolution_router
 from .routers.questions import router as question_router
+from .routers.chat import router as chat_router
 from .routers.explorer import router as explorer_router
 from .routers.api import router
 from .routers.ingestion import router as ingestion_router
@@ -34,7 +35,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.state.settings = settings
     app.state.providers = make_providers(settings)
     app.add_middleware(CORSMiddleware, allow_origins=list(settings.cors_origins),
-                       allow_methods=["GET", "POST"], allow_headers=["Content-Type"])
+                       allow_methods=["GET", "POST", "PATCH", "DELETE"], allow_headers=["Content-Type"])
 
     @app.exception_handler(RequestValidationError)
     async def validation_error(request: Request, exc: RequestValidationError):
@@ -53,6 +54,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(ingestion_router)
     app.include_router(resolution_router)
     app.include_router(question_router)
+    app.include_router(chat_router)
     app.include_router(explorer_router)
     app.include_router(router)
     return app

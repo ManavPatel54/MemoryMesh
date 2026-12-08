@@ -2,6 +2,7 @@ import { test, expect } from '@playwright/test'
 
 test('create a sourced memory and retrieve it after reloading', async ({page}, info) => {
   await page.goto('/')
+  await page.getByRole('button',{name:'Overview',exact:true}).click()
   await expect(page.getByText('Backend connected')).toBeVisible()
   await expect(page.getByText('No memories yet')).toBeVisible()
   await page.getByRole('button', {name: 'New memory'}).click()
@@ -17,6 +18,7 @@ test('create a sourced memory and retrieve it after reloading', async ({page}, i
   await page.getByRole('button', {name: 'Save memory'}).click()
   await expect(page.getByText('Memory saved.')).toBeVisible()
   await page.reload()
+  await page.getByRole('button',{name:'Overview',exact:true}).click()
   const row = page.getByRole('row').filter({hasText: 'Orchid'})
   await expect(row).toContainText('Monthly')
   await expect(row).toContainText('90%')
@@ -39,6 +41,7 @@ test('show loading and recover after the API is unreachable', async ({page}) => 
   const gate = new Promise<void>(resolve => { release = resolve })
   await page.route('**/api/**', async route => { await gate; await route.abort() })
   await page.goto('/')
+  await page.getByRole('button',{name:'Overview',exact:true}).click()
   await expect(page.getByText('Loading records…')).toBeVisible()
   release()
   await expect(page.getByRole('alert')).toContainText('Could not load records')

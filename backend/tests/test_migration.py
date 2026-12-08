@@ -40,7 +40,7 @@ def test_populated_phase_one_database_upgrade(settings, legacy_database):
             assert item["value"] == "South" and item["confidence"] == 0.9
             with client.app.state.engine.connect() as conn:
                 assert conn.exec_driver_sql("PRAGMA foreign_keys").scalar() == 1
-                assert conn.exec_driver_sql("PRAGMA user_version").scalar() == 4
+                assert conn.exec_driver_sql("PRAGMA user_version").scalar() == 5
                 assert conn.exec_driver_sql("PRAGMA foreign_key_check").all() == []
                 assert any(r[1] == "ix_memories_subject_attribute" for r in conn.exec_driver_sql("PRAGMA index_list(memories)"))
 
